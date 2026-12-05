@@ -215,8 +215,8 @@
     }
 
     .feather-svg {
-      width: 96px;
-      height: 96px;
+      width: clamp(110px, 32vw, 200px); /* Minimum 110px on small phones, 32% of screen width, max 200px on desktop */
+      height: auto;
       stroke: var(--parchment-base);
       fill: none;
       stroke-width: 1.5;
@@ -826,17 +826,7 @@
     onclick="openInvitation()"
   >
     <div class="feather-glow">
-      <svg class="feather-svg" viewBox="0 0 120 120">
-        <path d="M98 16 C70 18, 40 42, 26 80 C22 90, 20 99, 18 106" />
-        <path d="M98 16 C92 48, 70 76, 35 87 C30 88, 27 88, 24 87" />
-        <path d="M98 16 C76 28, 52 50, 33 79" />
-        <path d="M78 27 L65 36" />
-        <path d="M64 39 L50 50" />
-        <path d="M51 54 L38 66" />
-        <path d="M84 43 L69 50" />
-        <path d="M71 58 L55 64" />
-        <path d="M58 72 L43 76" />
-      </svg>
+      <img src="feather.png" alt="Tap to open invitation" class="feather-img" />
     </div>
     <span class="prompt-text">Tap to Open</span>
   </div>
