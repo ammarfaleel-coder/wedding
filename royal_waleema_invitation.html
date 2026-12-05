@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waleema Invitation — Ammar &amp; Asra</title>
+
+  <!-- Google Fonts: Arabic Calligraphy, Royal Cursive, and Legible Royal Serifs -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    /* =========================================================================
+       CSS VARIABLES (AUTOMATICALLY POPULATED FROM INVITE_SETTINGS IN <script>)
+       ========================================================================= */
+    :root {
+      --parchment-base: #f3e6cc;
+      --parchment-dark: #dcc59c;
+      --accent-dark-blue: #13294b;
+      --accent-dark-blue-light: #204072;
+      --accent-gold: #b89348;
+      --accent-gold-light: #dfc17b;
+      --text-dark: #1e2430;
+      --text-muted: #4a5568;
+      --door-color: #13294b;
+      --door-trim: #c5a059;
+
+      /* Media & Parchment Texture Controls */
+      --custom-bg-image: none;
+      --parchment-image: none;
+      --parchment-img-opacity: 0.55;
+      --parchment-tile-size: 420px auto;
+
+      /* Dynamic Scroll-Linked Rolling Variables */
+      --roll-offset: 0px;
+      --bottom-roll-height: 36px;
+      --finial-rotation: 0deg;
+
+      /* Procedural SVG Fractal Noise Fallback Texture */
+      --procedural-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: var(--text-dark);
+      background-color: var(--door-color);
+      overflow: hidden; /* Locked until the double doors open */
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.opened {
+      overflow-y: auto;
+      overflow-x: hidden;
+    }
+
+    /* =========================================================================
+       1. FIXED SCENIC MISTY HIGHLANDS BACKGROUND
+       ========================================================================= */
+    .scenic-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-color: #182b40;
+      background-image: var(--custom-bg-image);
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .scenic-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .scenic-bg.has-custom-bg .scenic-svg {
+      display: none;
+    }
+
+    .scenic-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        ellipse at center,
+        rgba(19, 41, 75, 0.1) 0%,
+        rgba(10, 22, 42, 0.5) 100%
+      );
+    }
+
+    /* =========================================================================
+       2. OPENING EXPERIENCE: ROYAL DOUBLE DOORS + FLOATING FEATHER
+       ========================================================================= */
+    .door-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      perspective: 1800px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body.opened .door-stage {
+      pointer-events: none;
+    }
+
+    .door {
+      width: 50%;
+      height: 100%;
+      position: relative;
+      background: linear-gradient(160deg, var(--accent-dark-blue-light) 0%, var(--door-color) 55%, #091529 100%);
+      transition: transform 1.7s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease 1.4s;
+      box-shadow: inset 0 0 64px rgba(0, 0, 0, 0.48);
+    }
+
+    .door::before {
+      content: "";
+      position: absolute;
+      top: 24px;
+      bottom: 24px;
+      border: 1px solid var(--door-trim);
+      opacity: 0.5;
+      pointer-events: none;
+    }
+
+    .door::after {
+      content: "";
+      position: absolute;
+      top: 34px;
+      bottom: 34px;
+      border: 1px solid var(--parchment-base);
+      opacity: 0.16;
+      pointer-events: none;
+    }
+
+    .door-left {
+      transform-origin: left center;
+      border-right: 1px solid var(--door-trim);
+    }
+
+    .door-left::before { left: 24px; right: 14px; }
+    .door-left::after { left: 34px; right: 24px; }
+
+    .door-right {
+      transform-origin: right center;
+      border-left: 1px solid var(--door-trim);
+    }
+
+    .door-right::before { left: 14px; right: 24px; }
+    .door-right::after { left: 24px; right: 34px; }
+
+    body.opened .door-left {
+      transform: rotateY(-108deg);
+      opacity: 0;
+    }
+
+    body.opened .door-right {
+      transform: rotateY(108deg);
+      opacity: 0;
+    }
+
+    /* Centered Floating Feather Trigger */
+    .feather-wrapper {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 40;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      padding: 24px;
+      transition: transform 1.1s ease-out, opacity 0.85s ease-out;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .feather-glow {
+      width: 148px;
+      height: 148px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(243, 230, 204, 0.14) 0%, rgba(19, 41, 75, 0) 72%);
+      border: 1px solid rgba(197, 160, 89, 0.45);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35);
+      transition: transform 0.35s ease, border-color 0.35s ease;
+    }
+
+    .feather-wrapper:hover .feather-glow {
+      transform: scale(1.06);
+      border-color: var(--accent-gold-light);
+    }
+
+    .feather-svg {
+      width: 96px;
+      height: 96px;
+      stroke: var(--parchment-base);
+      fill: none;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      animation: floatFeather 3.4s ease-in-out infinite;
+    }
+
+    .prompt-text {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 3.5px;
+      text-transform: uppercase;
+      color: var(--accent-gold-light);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      animation: pulseText 2.6s ease-in-out infinite;
+    }
+
+    @keyframes floatFeather {
+      0%, 100% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-9px) rotate(3deg); }
+    }
+
+    @keyframes pulseText {
+      0%, 100% { opacity: 0.75; }
+      50% { opacity: 1; }
+    }
+
+    body.opened .feather-wrapper {
+      opacity: 0;
+      transform: translate(-50%, -150%) rotate(16deg) scale(0.8);
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       3. SCROLL-DRIVEN UNROLLING ROYAL PARCHMENT STAGE
+       ========================================================================= */
+    .scroll-track {
+      position: relative;
+      z-index: 10;
+      min-height: 240vh;
+      padding: 6vh 16px 14vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 1s ease 0.55s, transform 1s ease 0.55s;
+    }
+
+    body.opened .scroll-track {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .scroll-sticky {
+      position: sticky;
+      top: 4vh;
+      width: 100%;
+      max-width: 650px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* -------------------------------------------------------------------------
+       3D ROLLED PARCHMENT CYLINDERS (TOP & BOTTOM) + ROYAL FINIALS
+       ------------------------------------------------------------------------- */
+    .scroll-roller-wrap {
+      position: relative;
+      width: 104%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 6;
+    }
+
+    /* Dark-blue & gold end finials */
+    .roller-finial {
+      width: 24px;
+      height: 44px;
+      border-radius: 8px;
+      flex-shrink: 0;
+      position: relative;
+      background: linear-gradient(
+        180deg,
+        var(--accent-dark-blue-light) 0%,
+        var(--accent-dark-blue) 45%,
+        #081325 85%,
+        var(--accent-dark-blue) 100%
+      );
+      border: 1px solid var(--accent-gold);
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Rotating gold ring accent inside each finial */
+    .roller-finial::after {
+      content: "";
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px dashed var(--accent-gold-light);
+      box-shadow: 0 0 6px rgba(184, 147, 72, 0.5);
+      transform: rotate(var(--finial-rotation));
+      will-change: transform;
+    }
+
+    .roller-finial-left { margin-right: -4px; }
+    .roller-finial-right { margin-left: -4px; }
+
+    /* Rolled parchment cylinder core */
+    .roller-cylinder {
+      position: relative;
+      flex: 1;
+      height: 32px;
+      border-radius: 14px;
+      overflow: hidden;
+      background-color: var(--parchment-base);
+      box-shadow:
+        0 10px 22px rgba(0, 0, 0, 0.42),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Bottom cylinder slims subtly as paper unrolls */
+    .roller-bottom .roller-cylinder {
+      height: var(--bottom-roll-height);
+      transition: height 0.08s linear;
+    }
+
+    /* Layer 1: Parchment Texture (Procedural Grain OR Custom Image) */
+    .roller-texture {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background-image: var(--procedural-grain);
+      background-repeat: repeat;
+      background-size: 200px 200px;
+      background-position: 0 var(--roll-offset);
+      mix-blend-mode: multiply;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+
+    /* When custom parchmentImage is set, apply it to the rolled cylinders too */
+    body.has-parchment-img .roller-texture {
+      background-image: var(--parchment-image);
+      background-size: var(--parchment-tile-size);
+      opacity: var(--parchment-img-opacity);
+    }
+
+    /* Layer 2: 3D Cylindrical Shading & Paper-Wrap Ridges ABOVE texture */
+    .roller-shading {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        /* Subtle horizontal paper-wrap lines that roll with scroll */
+        repeating-linear-gradient(
+          180deg,
+          rgba(120, 92, 48, 0.08) 0px,
+          rgba(120, 92, 48, 0.08) 1px,
+          transparent 1px,
+          transparent 7px
+        ),
+        /* 3D cylindrical highlight & underside shadow */
+        linear-gradient(
+          180deg,
+          rgba(105, 80, 42, 0.55) 0%,
+          rgba(255, 250, 238, 0.55) 26%,
+          rgba(243, 230, 204, 0.12) 52%,
+          rgba(95, 70, 34, 0.52) 84%,
+          rgba(35, 24, 10, 0.72) 100%
+        );
+      background-position: 0 var(--roll-offset), 0 0;
+      box-shadow:
+        inset 12px 0 14px -8px rgba(45, 30, 10, 0.45),
+        inset -12px 0 14px -8px rgba(45, 30, 10, 0.45);
+    }
+
+    /* -------------------------------------------------------------------------
+       SCROLL PARCHMENT BODY (UNROLLS VIA JS max-height)
+       ------------------------------------------------------------------------- */
+    .scroll-parchment {
+      width: 94%;
+      position: relative;
+      z-index: 2;
+      overflow: hidden;
+      will-change: max-height;
+      background-color: var(--parchment-base);
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(255, 252, 244, 0.48), transparent 65%),
+        linear-gradient(
+          90deg,
+          var(--parchment-dark) 0%,
+          var(--parchment-base) 7%,
+          var(--parchment-base) 93%,
+          var(--parchment-dark) 100%
+        );
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.4),
+        inset 0 16px 20px -10px rgba(19, 41, 75, 0.35),
+        inset 0 -16px 20px -10px rgba(19, 41, 75, 0.35);
+    }
+
+    /* Dedicated Parchment Texture Layer (Procedural fallback or Custom Image) */
+    .scroll-parchment::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background-image: var(--procedural-grain);
+      background-repeat: repeat;
+      background-size: 220px 220px;
+      mix-blend-mode: multiply;
+      opacity: 0.65;
+    }
+
+    /* Custom Parchment Image Override (Tileable + Blended for Legibility) */
+    body.has-parchment-img .scroll-parchment::before {
+      background-image: var(--parchment-image);
+      background-repeat: repeat;
+      background-size: var(--parchment-tile-size);
+      opacity: var(--parchment-img-opacity);
+      mix-blend-mode: multiply;
+    }
+
+    /* Inner Royal Double Border inside the parchment */
+    .scroll-inner {
+      position: relative;
+      z-index: 2;
+      margin: 18px 16px;
+      padding: 36px 28px 42px;
+      border: 2px solid var(--accent-dark-blue);
+      outline: 1px solid var(--accent-gold);
+      outline-offset: -7px;
+      text-align: center;
+    }
+
+    /* =========================================================================
+       4. TYPOGRAPHY & INVITATION CONTENT
+       ========================================================================= */
+    .bismillah {
+      font-family: 'Aref Ruqaa', serif;
+      font-size: clamp(1.85rem, 5vw, 2.55rem);
+      color: var(--accent-dark-blue);
+      line-height: 1.5;
+      margin-bottom: 8px;
+      direction: rtl;
+    }
+
+    .translation {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 18px auto 24px;
+      color: var(--accent-gold);
+    }
+
+    .ornament-divider::before,
+    .ornament-divider::after {
+      content: "";
+      height: 1px;
+      width: 64px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+    }
+
+    .greeting-prefix {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent-dark-blue);
+      margin-bottom: 4px;
+    }
+
+    .guest-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.2rem, 6vw, 3rem);
+      color: var(--accent-dark-blue);
+      line-height: 1.25;
+      margin-bottom: 18px;
+      word-break: break-word;
+    }
+
+    .formal-heading {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(0.9rem, 2.5vw, 1.08rem);
+      font-weight: 600;
+      letter-spacing: 2.8px;
+      text-transform: uppercase;
+      color: var(--accent-dark-blue);
+      margin-bottom: 6px;
+    }
+
+    .formal-sub {
+      font-size: 1.18rem;
+      font-weight: 600;
+      color: var(--text-dark);
+      margin-bottom: 22px;
+    }
+
+    .couple-block {
+      margin: 12px 0 24px;
+    }
+
+    .person-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.6rem, 7vw, 3.45rem);
+      color: var(--accent-dark-blue);
+      line-height: 1.18;
+      margin-bottom: 4px;
+    }
+
+    .parent-details {
+      font-size: 1.08rem;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--text-dark);
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .ampersand-divider {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.4rem;
+      color: var(--accent-dark-blue);
+      margin: 12px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .ampersand-divider::before,
+    .ampersand-divider::after {
+      content: "";
+      width: 48px;
+      height: 1px;
+      background: rgba(19, 41, 75, 0.35);
+    }
+
+    .invite-note {
+      font-size: 1.16rem;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.65;
+      color: var(--text-dark);
+      max-width: 460px;
+      margin: 0 auto 26px;
+    }
+
+    .details-box {
+      border-top: 1px solid rgba(19, 41, 75, 0.22);
+      border-bottom: 1px solid rgba(19, 41, 75, 0.22);
+      padding: 20px 12px;
+      margin-bottom: 24px;
+    }
+
+    .detail-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      font-weight: 600;
+      color: var(--accent-dark-blue);
+      margin-bottom: 14px;
+    }
+
+    .detail-value:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 12px 24px;
+      background-color: var(--accent-dark-blue);
+      color: var(--parchment-base);
+      text-decoration: none;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      border-radius: 6px;
+      border: 1px solid var(--accent-gold);
+      box-shadow: 0 4px 14px rgba(19, 41, 75, 0.25);
+      transition: background-color 0.25s ease, transform 0.2s ease;
+    }
+
+    .map-btn:hover {
+      background-color: var(--accent-dark-blue-light);
+      transform: translateY(-1px);
+    }
+
+    /* Optional RSVP Section */
+    .rsvp-box {
+      display: none;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px dashed rgba(19, 41, 75, 0.25);
+    }
+
+    .rsvp-prompt {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-dark-blue);
+      margin-bottom: 14px;
+    }
+
+    .rsvp-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .rsvp-btn {
+      font-family: 'Cinzel', serif;
+      font-size: 0.74rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: 1px solid var(--accent-dark-blue);
+      background: transparent;
+      color: var(--accent-dark-blue);
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .rsvp-btn:hover {
+      background: var(--accent-dark-blue);
+      color: var(--parchment-base);
+    }
+
+    #rsvp-msg {
+      margin-top: 12px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--accent-dark-blue);
+    }
+
+    /* Gentle "Scroll down to unroll" hint */
+    .scroll-hint {
+      margin-top: 18px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(19, 41, 75, 0.78);
+      border: 1px solid rgba(223, 193, 123, 0.55);
+      color: var(--parchment-base);
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      backdrop-filter: blur(4px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      animation: bounceHint 2.2s ease-in-out infinite;
+    }
+
+    .scroll-hint.hidden {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+    }
+
+    @keyframes bounceHint {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* =========================================================================
+       5. AUDIO TOGGLE BUTTON
+       ========================================================================= */
+    #audio-toggle {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 25;
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--accent-gold);
+      background: rgba(19, 41, 75, 0.9);
+      color: var(--parchment-base);
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.6s ease 1s, background-color 0.2s ease;
+    }
+
+    #audio-toggle:hover {
+      background: var(--accent-dark-blue-light);
+    }
+
+    body.opened #audio-toggle {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Mobile refinements */
+    @media (max-width: 520px) {
+      .scroll-inner {
+        margin: 12px 10px;
+        padding: 26px 16px 32px;
+      }
+      .roller-finial {
+        width: 20px;
+        height: 38px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background Song (Configured via INVITE_SETTINGS.media.songUrl) -->
+  <audio id="bg-music" loop preload="auto"></audio>
+
+  <!-- Fixed Misty Mountain Valley Scenic Background -->
+  <div class="scenic-bg" id="scenic-bg" aria-hidden="true">
+    <svg class="scenic-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#182f52" />
+          <stop offset="38%" stop-color="#3c5e80" />
+          <stop offset="68%" stop-color="#a58c7e" />
+          <stop offset="100%" stop-color="#e8cfa8" />
+        </linearGradient>
+        <radialGradient id="sunGlow" cx="50%" cy="62%" r="42%">
+          <stop offset="0%" stop-color="#fff3d6" stop-opacity="0.75" />
+          <stop offset="45%" stop-color="#f2c88b" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#f2c88b" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f5ecd7" stop-opacity="0" />
+          <stop offset="55%" stop-color="#f5ecd7" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="#1d3849" stop-opacity="0.15" />
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="900" fill="url(#skyGrad)" />
+      <rect width="1440" height="900" fill="url(#sunGlow)" />
+      <g fill="#f5ecd7" opacity="0.18">
+        <ellipse cx="260" cy="190" rx="220" ry="34" />
+        <ellipse cx="380" cy="175" rx="140" ry="26" />
+        <ellipse cx="1120" cy="230" rx="260" ry="38" />
+        <ellipse cx="960" cy="215" rx="150" ry="24" />
+      </g>
+      <path d="M0 540 Q180 410 380 490 T820 440 T1240 480 L1440 430 L1440 900 L0 900 Z" fill="#4b647d" opacity="0.72" />
+      <path d="M0 610 Q240 490 520 580 T1060 520 T1440 580 L1440 900 L0 900 Z" fill="#2e4a5e" opacity="0.86" />
+      <rect x="0" y="480" width="1440" height="240" fill="url(#mistGrad)" />
+      <path d="M0 700 Q300 600 640 690 T1220 630 L1440 670 L1440 900 L0 900 Z" fill="#1b3544" />
+      <path d="M0 780 Q380 710 760 790 T1440 740 L1440 900 L0 900 Z" fill="#102333" />
+    </svg>
+    <div class="scenic-vignette"></div>
+  </div>
+
+  <!-- Opening Double Doors (Click anywhere to open) -->
+  <div class="door-stage" id="door-stage" onclick="openInvitation()">
+    <div class="door door-left"></div>
+    <div class="door door-right"></div>
+  </div>
+
+  <!-- Centered Floating Feather Trigger -->
+  <div
+    class="feather-wrapper"
+    id="feather-trigger"
+    role="button"
+    tabindex="0"
+    aria-label="Tap to open wedding invitation"
+    onclick="openInvitation()"
+  >
+    <div class="feather-glow">
+      <svg class="feather-svg" viewBox="0 0 120 120">
+        <path d="M98 16 C70 18, 40 42, 26 80 C22 90, 20 99, 18 106" />
+        <path d="M98 16 C92 48, 70 76, 35 87 C30 88, 27 88, 24 87" />
+        <path d="M98 16 C76 28, 52 50, 33 79" />
+        <path d="M78 27 L65 36" />
+        <path d="M64 39 L50 50" />
+        <path d="M51 54 L38 66" />
+        <path d="M84 43 L69 50" />
+        <path d="M71 58 L55 64" />
+        <path d="M58 72 L43 76" />
+      </svg>
+    </div>
+    <span class="prompt-text">Tap to Open</span>
+  </div>
+
+  <!-- Scroll-Driven Unrolling Royal Scroll -->
+  <main class="scroll-track" id="scroll-track">
+    <div class="scroll-sticky">
+
+      <!-- Top Rolled Parchment Cylinder -->
+      <div class="scroll-roller-wrap roller-top" aria-hidden="true">
+        <div class="roller-finial roller-finial-left"></div>
+        <div class="roller-cylinder">
+          <div class="roller-texture"></div>
+          <div class="roller-shading"></div>
+        </div>
+        <div class="roller-finial roller-finial-right"></div>
+      </div>
+
+      <!-- Royal Beige Parchment Body -->
+      <article class="scroll-parchment" id="scroll-parchment">
+        <div class="scroll-inner" id="scroll-inner">
+          <div class="bismillah" id="cfg-bismillah"></div>
+          <p class="translation" id="cfg-translation"></p>
+
+          <div class="ornament-divider" aria-hidden="true">&#10022;</div>
+
+          <div class="greeting-prefix" id="cfg-greeting-prefix"></div>
+          <h1 class="guest-name" id="guest-name">Honored Guest</h1>
+
+          <div class="formal-heading" id="cfg-invite-line"></div>
+          <p class="formal-sub" id="cfg-occasion-line"></p>
+
+          <div class="couple-block">
+            <h2 class="person-name" id="cfg-groom-name"></h2>
+            <p class="parent-details" id="cfg-groom-parents"></p>
+
+            <div class="ampersand-divider" aria-hidden="true">&amp;</div>
+
+            <h2 class="person-name" id="cfg-bride-name"></h2>
+            <p class="parent-details" id="cfg-bride-parents"></p>
+          </div>
+
+          <p class="invite-note" id="cfg-family-message"></p>
+
+          <div class="details-box">
+            <div class="detail-label">Date</div>
+            <div class="detail-value" id="cfg-date"></div>
+
+            <div class="detail-label">Venue</div>
+            <div class="detail-value" id="cfg-venue"></div>
+
+            <a
+              id="cfg-map-link"
+              class="map-btn"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>View Venue on Google Maps</span>
+            </a>
+          </div>
+
+          <!-- Optional RSVP Section (Controlled via INVITE_SETTINGS.backend.ENABLE_RSVP) -->
+          <section id="rsvp-section" class="rsvp-box">
+            <div class="rsvp-prompt">Will You Be Joining Us?</div>
+            <div class="rsvp-actions">
+              <button class="rsvp-btn" type="button" onclick="sendRSVP('Attending')">
+                Joyfully Accepts
+              </button>
+              <button class="rsvp-btn" type="button" onclick="sendRSVP('Declined')">
+                Regretfully Declines
+              </button>
+            </div>
+            <div id="rsvp-msg"></div>
+          </section>
+        </div>
+      </article>
+
+      <!-- Bottom Rolled Parchment Cylinder (Animates & Slims as You Scroll) -->
+      <div class="scroll-roller-wrap roller-bottom" aria-hidden="true">
+        <div class="roller-finial roller-finial-left"></div>
+        <div class="roller-cylinder">
+          <div class="roller-texture"></div>
+          <div class="roller-shading"></div>
+        </div>
+        <div class="roller-finial roller-finial-right"></div>
+      </div>
+
+      <!-- Subtle Unroll Prompt -->
+      <button
+        type="button"
+        class="scroll-hint"
+        id="scroll-hint"
+        onclick="window.scrollBy({ top: window.innerHeight * 0.75, behavior: 'smooth' })"
+      >
+        <span>Scroll down to unroll</span>
+        <span aria-hidden="true">&#8595;</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- Music Mute / Play Toggle -->
+  <button id="audio-toggle" type="button" onclick="toggleAudio()">Mute Music</button>
+
+  <script>
+    /* =========================================================================
+       SINGLE UNIFIED SETTINGS SECTION — EDIT EVERYTHING HERE
+       ========================================================================= */
+    const INVITE_SETTINGS = {
+      // 1. COLORS: Change any hex code to re-theme the entire invitation
+      colors: {
+        parchmentBase: "#f3e6cc",
+        parchmentDark: "#dcc59c",
+        accentDarkBlue: "#13294b",
+        accentGold: "#b89348",
+        textDark: "#1e2430",
+        doorColor: "#13294b",
+        doorTrim: "#c5a059"
+      },
+
+      // 2. INVITATION TEXT & DETAILS
+      content: {
+        bismillahArabic: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+        bismillahTranslation: "In the name of Allah, the Most Gracious and the Most Graceful",
+        greetingPrefix: "Dear",
+        defaultGuestName: "Honored Guest",
+        inviteLine: "You Are Cordially Invited",
+        occasionLine: "to the occasion of the waleema of",
+        groomName: "Ammar Faleel",
+        groomParents: "son of Late Eng. AMM Faleel and Mrs. Faleel of Asgiriya, Kandy",
+        brideName: "Asra Alawi",
+        brideParents: "Daughter of Mr. Alawi and Mrs. Alawi of Kahagolla, Bandarawela",
+        familyMessage: "Together with our families, we joyfully invite you to celebrate our wedding.",
+        dateText: "January 23rd, 2027",
+        venueName: "White Wings, Gampola",
+        mapUrl: "https://maps.google.com/?q=White+Wings+Gampola"
+      },
+
+      // 3. MEDIA & CUSTOM TEXTURES
+      media: {
+        // Optional scenic photo (e.g., "background.jpg"). Leave "" for built-in misty highlands.
+        backgroundImage: "background.jpg",
+        // Background song filename or URL
+        songUrl: "The Way of the Tears - Muhammad Al Muqit _ lyrics _ Translation _.mp4",
+        // Optional parchment texture image (e.g., "parchment.jpg" or "parchment.webp").
+        // Leave "" to use the built-in procedural SVG paper-grain texture.
+        parchmentImage: "parchment.jpg",
+        // Controls how strongly the parchment image blends over parchmentBase (0.1 to 1.0)
+        parchmentImageOpacity: 0.55,
+        // Controls seamless tiling width on tall screens so the image never stretches
+        parchmentTileSize: "420px auto"
+      },
+
+      // 4. GOOGLE APPS SCRIPT BACKEND & OPTIONAL RSVP
+      backend: {
+        API_URL: "https://script.google.com/macros/s/AKfycbzTr-nS90A9hrEqud61j0m6L3G9nYLA8KgqeE85ErMTkiX8ggJ2ceWJ6TSmraqN3JGBaQ/exec",      // Paste your deployed Google Apps Script /exec URL here
+        ENABLE_RSVP: false // Set to true to show RSVP buttons for valid guests
+      }
+    };
+
+    /* =========================================================================
+       APPLY SETTINGS TO CSS VARIABLES, MEDIA, AND CONTENT
+       ========================================================================= */
+    function applySettings() {
+      const root = document.documentElement;
+      const { colors, content, media } = INVITE_SETTINGS;
+
+      // Apply Theme Colors
+      root.style.setProperty("--parchment-base", colors.parchmentBase);
+      root.style.setProperty("--parchment-dark", colors.parchmentDark);
+      root.style.setProperty("--accent-dark-blue", colors.accentDarkBlue);
+      root.style.setProperty("--accent-gold", colors.accentGold);
+      root.style.setProperty("--text-dark", colors.textDark);
+      root.style.setProperty("--door-color", colors.doorColor);
+      root.style.setProperty("--door-trim", colors.doorTrim);
+
+      // Apply Optional Custom Scenic Background
+      const scenicBg = document.getElementById("scenic-bg");
+      if (media.backgroundImage && media.backgroundImage.trim() !== "") {
+        root.style.setProperty("--custom-bg-image", `url("${media.backgroundImage.trim()}")`);
+        scenicBg.classList.add("has-custom-bg");
+      }
+
+      // Apply Optional Custom Parchment Texture Image (Scroll Body + Rolled Cylinders)
+      if (media.parchmentImage && media.parchmentImage.trim() !== "") {
+        root.style.setProperty("--parchment-image", `url("${media.parchmentImage.trim()}")`);
+        root.style.setProperty("--parchment-img-opacity", String(media.parchmentImageOpacity ?? 0.55));
+        root.style.setProperty("--parchment-tile-size", media.parchmentTileSize || "420px auto");
+        document.body.classList.add("has-parchment-img");
+      }
+
+      // Apply Song Source
+      const audioEl = document.getElementById("bg-music");
+      if (media.songUrl && media.songUrl.trim() !== "") {
+        audioEl.src = media.songUrl.trim();
+      }
+
+      // Populate Invitation Text
+      document.getElementById("cfg-bismillah").textContent = content.bismillahArabic;
+      document.getElementById("cfg-translation").textContent = content.bismillahTranslation;
+      document.getElementById("cfg-greeting-prefix").textContent = content.greetingPrefix;
+      document.getElementById("guest-name").textContent = content.defaultGuestName;
+      document.getElementById("cfg-invite-line").textContent = content.inviteLine;
+      document.getElementById("cfg-occasion-line").textContent = content.occasionLine;
+      document.getElementById("cfg-groom-name").textContent = content.groomName;
+      document.getElementById("cfg-groom-parents").textContent = content.groomParents;
+      document.getElementById("cfg-bride-name").textContent = content.brideName;
+      document.getElementById("cfg-bride-parents").textContent = content.brideParents;
+      document.getElementById("cfg-family-message").textContent = content.familyMessage;
+      document.getElementById("cfg-date").textContent = content.dateText;
+      document.getElementById("cfg-venue").textContent = content.venueName;
+      document.getElementById("cfg-map-link").href = content.mapUrl;
+    }
+
+    /* =========================================================================
+       OPENING DOORS & AUDIO HANDLING
+       ========================================================================= */
+    const audio = document.getElementById("bg-music");
+    const audioBtn = document.getElementById("audio-toggle");
+    const featherTrigger = document.getElementById("feather-trigger");
+
+    function openInvitation() {
+      if (document.body.classList.contains("opened")) return;
+      document.body.classList.add("opened");
+
+      try {
+        if (audio.src) {
+          audio.volume = 0.6;
+          const playPromise = audio.play();
+          if (playPromise !== undefined) {
+            playPromise.catch(() => {
+              audioBtn.style.display = "none";
+            });
+          }
+        } else {
+          audioBtn.style.display = "none";
+        }
+      } catch (err) {
+        audioBtn.style.display = "none";
+      }
+
+      requestAnimationFrame(updateScrollUnroll);
+    }
+
+    featherTrigger.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openInvitation();
+      }
+    });
+
+    function toggleAudio() {
+      try {
+        if (audio.paused) {
+          audio.play().catch(() => {});
+          audioBtn.textContent = "Mute Music";
+        } else {
+          audio.pause();
+          audioBtn.textContent = "Play Music";
+        }
+      } catch (err) {
+        // Safely ignore audio toggle errors
+      }
+    }
+
+    /* =========================================================================
+       SCROLL-LINKED UNROLLING & ROLLING CYLINDER ANIMATION (rAF)
+       ========================================================================= */
+    const parchment = document.getElementById("scroll-parchment");
+    const scrollHint = document.getElementById("scroll-hint");
+    let rafPending = false;
+
+    function updateScrollUnroll() {
+      rafPending = false;
+      const root = document.documentElement;
+
+      const fullHeight = parchment.scrollHeight;
+      const minHeight = Math.max(195, Math.round(fullHeight * 0.24));
+      const unrollDistance = Math.max(360, window.innerHeight * 0.95);
+      const progress = Math.min(1, Math.max(0, window.scrollY / unrollDistance));
+
+      // 1. Unroll parchment height smoothly
+      const currentHeight = Math.round(minHeight + (fullHeight - minHeight) * progress);
+      parchment.style.maxHeight = currentHeight + "px";
+
+      // 2. Translate texture & ridges on bottom roller to simulate paper rolling off
+      const rollOffsetPx = Math.round(progress * 260);
+      root.style.setProperty("--roll-offset", `${rollOffsetPx}px`);
+
+      // 3. Slim down bottom roll diameter slightly as paper unrolls (38px -> 26px)
+      const bottomRollHeight = (38 - progress * 12).toFixed(1);
+      root.style.setProperty("--bottom-roll-height", `${bottomRollHeight}px`);
+
+      // 4. Rotate finial gold rings in sync with scroll progress
+      const finialAngle = Math.round(progress * 540);
+      root.style.setProperty("--finial-rotation", `${finialAngle}deg`);
+
+      // 5. Fade out the scroll hint once user starts scrolling
+      if (progress > 0.14) {
+        scrollHint.classList.add("hidden");
+      } else {
+        scrollHint.classList.remove("hidden");
+      }
+    }
+
+    function scheduleScrollUpdate() {
+      if (!rafPending) {
+        rafPending = true;
+        requestAnimationFrame(updateScrollUnroll);
+      }
+    }
+
+    window.addEventListener("scroll", scheduleScrollUpdate, { passive: true });
+    window.addEventListener("resize", scheduleScrollUpdate);
+
+    /* =========================================================================
+       DYNAMIC GUEST LOOKUP & OPTIONAL RSVP (GOOGLE APPS SCRIPT)
+       ========================================================================= */
+    const urlParams = new URLSearchParams(window.location.search);
+    const inviteId = urlParams.get("id");
+
+    async function loadGuest() {
+      const nameEl = document.getElementById("guest-name");
+      const apiUrl = (INVITE_SETTINGS.backend.API_URL || "").trim();
+
+      if (!inviteId || !apiUrl || apiUrl.includes("YOUR_APPS_SCRIPT")) {
+        nameEl.textContent = INVITE_SETTINGS.content.defaultGuestName;
+        return;
+      }
+
+      try {
+        const response = await fetch(`${apiUrl}?id=${encodeURIComponent(inviteId)}`);
+        if (!response.ok) throw new Error("Network response error");
+        const data = await response.json();
+
+        if (data && data.name) {
+          nameEl.textContent = data.name;
+        }
+
+        if (INVITE_SETTINGS.backend.ENABLE_RSVP && data && data.found) {
+          document.getElementById("rsvp-section").style.display = "block";
+          if (data.rsvp) {
+            document.getElementById("rsvp-msg").textContent = `Current status: ${data.rsvp}`;
+          }
+          scheduleScrollUpdate();
+        }
+      } catch (err) {
+        nameEl.textContent = INVITE_SETTINGS.content.defaultGuestName;
+      }
+    }
+
+    async function sendRSVP(status) {
+      const msgEl = document.getElementById("rsvp-msg");
+      const apiUrl = (INVITE_SETTINGS.backend.API_URL || "").trim();
+
+      if (!apiUrl || !inviteId) {
+        msgEl.textContent = "RSVP is currently unavailable.";
+        return;
+      }
+
+      msgEl.textContent = "Saving...";
+      try {
+        await fetch(apiUrl, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ id: inviteId, status: status })
+        });
+        msgEl.textContent = `Thank you! Response recorded: ${status}`;
+      } catch (err) {
+        msgEl.textContent = "Could not save response. Please try again.";
+      }
+    }
+
+    /* =========================================================================
+       INITIALIZE ON LOAD
+       ========================================================================= */
+    applySettings();
+    window.addEventListener("load", () => {
+      updateScrollUnroll();
+      loadGuest();
+    });
+    updateScrollUnroll();
+  </script>
+</body>
+</html>
