@@ -26,22 +26,28 @@
       --accent-gold-light: #dfc17b;
       --text-dark: #1e2430;
       --text-muted: #4a5568;
-      --door-color: #13294b;
-      --door-trim: #c5a059;
+      --curtain-color: #13294b;
+      --curtain-trim: #c5a059;
 
-      /* Media & Parchment Texture Controls */
+      /* Feather Controls */
+      --feather-width: clamp(110px, 28vw, 180px);
+      --feather-glow-size: 170px;
+
+      /* Media & Texture Controls */
       --custom-bg-image: none;
       --parchment-image: none;
       --parchment-img-opacity: 0.55;
       --parchment-tile-size: 420px auto;
+      --curtain-image: none;
 
       /* Dynamic Scroll-Linked Rolling Variables */
       --roll-offset: 0px;
       --bottom-roll-height: 36px;
       --finial-rotation: 0deg;
 
-      /* Procedural SVG Fractal Noise Fallback Texture */
+      /* Low-Data Built-In Procedural Textures (Zero Extra Downloads) */
       --procedural-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
+      --curtain-weave: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6 0.45' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23w)' opacity='0.22'/%3E%3C/svg%3E");
     }
 
     * {
@@ -57,8 +63,8 @@
     body {
       font-family: 'Cormorant Garamond', Georgia, serif;
       color: var(--text-dark);
-      background-color: var(--door-color);
-      overflow: hidden; /* Locked until the double doors open */
+      background-color: var(--curtain-color);
+      overflow: hidden; /* Locked until curtains part */
       min-height: 100dvh;
       -webkit-font-smoothing: antialiased;
     }
@@ -69,7 +75,7 @@
     }
 
     /* =========================================================================
-       1. FIXED SCENIC MISTY HIGHLANDS BACKGROUND
+       1. FIXED, CRYSTAL-CLEAR SCENIC BACKGROUND (NO OVERLAY / NO SCROLL)
        ========================================================================= */
     .scenic-bg {
       position: fixed;
@@ -79,7 +85,7 @@
       background-image: var(--custom-bg-image);
       background-size: cover;
       background-position: center;
-      overflow: hidden;
+      background-repeat: no-repeat;
       pointer-events: none;
     }
 
@@ -96,86 +102,99 @@
       display: none;
     }
 
-    .scenic-vignette {
-      position: absolute;
-      inset: 0;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(19, 41, 75, 0.1) 0%,
-        rgba(10, 22, 42, 0.5) 100%
-      );
-    }
-
     /* =========================================================================
-       2. OPENING EXPERIENCE: ROYAL DOUBLE DOORS + FLOATING FEATHER
+       2. OPENING EXPERIENCE: ROYAL VELVET CURTAINS + FLOATING PNG FEATHER
        ========================================================================= */
-    .door-stage {
+    .curtain-stage {
       position: fixed;
       inset: 0;
       z-index: 30;
       display: flex;
-      perspective: 1800px;
+      overflow: hidden;
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body.opened .door-stage {
+    body.opened .curtain-stage {
       pointer-events: none;
     }
 
-    .door {
+    .curtain {
       width: 50%;
       height: 100%;
       position: relative;
-      background: linear-gradient(160deg, var(--accent-dark-blue-light) 0%, var(--door-color) 55%, #091529 100%);
-      transition: transform 1.7s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease 1.4s;
-      box-shadow: inset 0 0 64px rgba(0, 0, 0, 0.48);
+      background-color: var(--curtain-color);
+      /* Layered vertical velvet pleats + subtle top-to-bottom drape lighting */
+      background-image:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(255, 255, 255, 0.05) 35%, rgba(0, 0, 0, 0.45) 100%),
+        repeating-linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.38) 0px,
+          rgba(255, 255, 255, 0.08) 26px,
+          rgba(0, 0, 0, 0.05) 48px,
+          rgba(0, 0, 0, 0.42) 74px
+        );
+      transition: transform 1.85s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.6s ease 1.5s;
+      box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.55);
+      will-change: transform;
     }
 
-    .door::before {
+    /* Low-Data Fabric Micro-Weave Texture (or Optional Custom Curtain Image) */
+    .curtain::before {
       content: "";
       position: absolute;
-      top: 24px;
-      bottom: 24px;
-      border: 1px solid var(--door-trim);
-      opacity: 0.5;
+      inset: 0;
+      background-image: var(--curtain-weave);
+      background-repeat: repeat;
+      background-size: 160px 160px;
+      mix-blend-mode: overlay;
+      opacity: 0.75;
       pointer-events: none;
     }
 
-    .door::after {
+    body.has-curtain-img .curtain::before {
+      background-image: var(--curtain-image);
+      background-size: cover;
+      background-position: center;
+      mix-blend-mode: soft-light;
+      opacity: 0.55;
+    }
+
+    /* Royal Gold Embroidered Inner Edge Trim */
+    .curtain::after {
       content: "";
       position: absolute;
-      top: 34px;
-      bottom: 34px;
-      border: 1px solid var(--parchment-base);
-      opacity: 0.16;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: linear-gradient(180deg, var(--curtain-trim), #f2dc9b, var(--curtain-trim));
+      box-shadow: 0 0 14px rgba(0, 0, 0, 0.5);
       pointer-events: none;
     }
 
-    .door-left {
+    .curtain-left {
       transform-origin: left center;
-      border-right: 1px solid var(--door-trim);
+    }
+    .curtain-left::after {
+      right: 0;
     }
 
-    .door-left::before { left: 24px; right: 14px; }
-    .door-left::after { left: 34px; right: 24px; }
-
-    .door-right {
+    .curtain-right {
       transform-origin: right center;
-      border-left: 1px solid var(--door-trim);
+    }
+    .curtain-right::after {
+      left: 0;
     }
 
-    .door-right::before { left: 14px; right: 24px; }
-    .door-right::after { left: 24px; right: 34px; }
-
-    body.opened .door-left {
-      transform: rotateY(-108deg);
+    /* Curtains gather & draw open smoothly */
+    body.opened .curtain-left {
+      transform: translateX(-102%) scaleX(0.72);
       opacity: 0;
     }
 
-    body.opened .door-right {
-      transform: rotateY(108deg);
+    body.opened .curtain-right {
+      transform: translateX(102%) scaleX(0.72);
       opacity: 0;
     }
 
@@ -197,8 +216,8 @@
     }
 
     .feather-glow {
-      width: 148px;
-      height: 148px;
+      width: var(--feather-glow-size);
+      height: var(--feather-glow-size);
       border-radius: 50%;
       display: flex;
       align-items: center;
@@ -209,21 +228,27 @@
       transition: transform 0.35s ease, border-color 0.35s ease;
     }
 
+    .feather-glow.no-ring {
+      width: auto;
+      height: auto;
+      background: none;
+      border: none;
+      box-shadow: none;
+    }
+
     .feather-wrapper:hover .feather-glow {
       transform: scale(1.06);
       border-color: var(--accent-gold-light);
     }
 
-    .feather-svg {
-      width: clamp(50px, 10vw, 200px); /* Minimum 110px on small phones, 32% of screen width, max 200px on desktop */
+    .feather-img {
+      width: var(--feather-width);
       height: auto;
-      stroke: var(--parchment-base);
-      fill: none;
-      stroke-width: 1.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.45));
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.5));
       animation: floatFeather 3.4s ease-in-out infinite;
+      user-select: none;
+      -webkit-user-drag: none;
     }
 
     .prompt-text {
@@ -232,7 +257,7 @@
       letter-spacing: 3.5px;
       text-transform: uppercase;
       color: var(--accent-gold-light);
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
       animation: pulseText 2.6s ease-in-out infinite;
     }
 
@@ -283,9 +308,7 @@
       align-items: center;
     }
 
-    /* -------------------------------------------------------------------------
-       3D ROLLED PARCHMENT CYLINDERS (TOP & BOTTOM) + ROYAL FINIALS
-       ------------------------------------------------------------------------- */
+    /* 3D ROLLED PARCHMENT CYLINDERS (TOP & BOTTOM) + ROYAL FINIALS */
     .scroll-roller-wrap {
       position: relative;
       width: 104%;
@@ -295,7 +318,6 @@
       z-index: 6;
     }
 
-    /* Dark-blue & gold end finials */
     .roller-finial {
       width: 24px;
       height: 44px;
@@ -317,7 +339,6 @@
       overflow: hidden;
     }
 
-    /* Rotating gold ring accent inside each finial */
     .roller-finial::after {
       content: "";
       width: 14px;
@@ -332,7 +353,6 @@
     .roller-finial-left { margin-right: -4px; }
     .roller-finial-right { margin-left: -4px; }
 
-    /* Rolled parchment cylinder core */
     .roller-cylinder {
       position: relative;
       flex: 1;
@@ -345,13 +365,11 @@
         0 2px 4px rgba(0, 0, 0, 0.3);
     }
 
-    /* Bottom cylinder slims subtly as paper unrolls */
     .roller-bottom .roller-cylinder {
       height: var(--bottom-roll-height);
       transition: height 0.08s linear;
     }
 
-    /* Layer 1: Parchment Texture (Procedural Grain OR Custom Image) */
     .roller-texture {
       position: absolute;
       inset: 0;
@@ -365,21 +383,18 @@
       pointer-events: none;
     }
 
-    /* When custom parchmentImage is set, apply it to the rolled cylinders too */
     body.has-parchment-img .roller-texture {
       background-image: var(--parchment-image);
       background-size: var(--parchment-tile-size);
       opacity: var(--parchment-img-opacity);
     }
 
-    /* Layer 2: 3D Cylindrical Shading & Paper-Wrap Ridges ABOVE texture */
     .roller-shading {
       position: absolute;
       inset: 0;
       z-index: 2;
       pointer-events: none;
       background:
-        /* Subtle horizontal paper-wrap lines that roll with scroll */
         repeating-linear-gradient(
           180deg,
           rgba(120, 92, 48, 0.08) 0px,
@@ -387,7 +402,6 @@
           transparent 1px,
           transparent 7px
         ),
-        /* 3D cylindrical highlight & underside shadow */
         linear-gradient(
           180deg,
           rgba(105, 80, 42, 0.55) 0%,
@@ -402,9 +416,7 @@
         inset -12px 0 14px -8px rgba(45, 30, 10, 0.45);
     }
 
-    /* -------------------------------------------------------------------------
-       SCROLL PARCHMENT BODY (UNROLLS VIA JS max-height)
-       ------------------------------------------------------------------------- */
+    /* SCROLL PARCHMENT BODY */
     .scroll-parchment {
       width: 94%;
       position: relative;
@@ -427,7 +439,6 @@
         inset 0 -16px 20px -10px rgba(19, 41, 75, 0.35);
     }
 
-    /* Dedicated Parchment Texture Layer (Procedural fallback or Custom Image) */
     .scroll-parchment::before {
       content: "";
       position: absolute;
@@ -441,7 +452,6 @@
       opacity: 0.65;
     }
 
-    /* Custom Parchment Image Override (Tileable + Blended for Legibility) */
     body.has-parchment-img .scroll-parchment::before {
       background-image: var(--parchment-image);
       background-repeat: repeat;
@@ -450,7 +460,6 @@
       mix-blend-mode: multiply;
     }
 
-    /* Inner Royal Double Border inside the parchment */
     .scroll-inner {
       position: relative;
       z-index: 2;
@@ -689,12 +698,12 @@
       color: var(--accent-dark-blue);
     }
 
-    /* Gentle "Scroll down to unroll" hint */
+    /* Device-Aware Scroll / Swipe Hint */
     .scroll-hint {
       margin-top: 18px;
       padding: 8px 18px;
       border-radius: 999px;
-      background: rgba(19, 41, 75, 0.78);
+      background: rgba(19, 41, 75, 0.82);
       border: 1px solid rgba(223, 193, 123, 0.55);
       color: var(--parchment-base);
       font-family: 'Cinzel', serif;
@@ -754,7 +763,6 @@
       pointer-events: auto;
     }
 
-    /* Mobile refinements */
     @media (max-width: 520px) {
       .scroll-inner {
         margin: 12px 10px;
@@ -769,10 +777,10 @@
 </head>
 <body>
 
-  <!-- Background Song (Configured via INVITE_SETTINGS.media.songUrl) -->
+  <!-- Background Song -->
   <audio id="bg-music" loop preload="auto"></audio>
 
-  <!-- Fixed Misty Mountain Valley Scenic Background -->
+  <!-- Fixed Crystal-Clear Scenic Background -->
   <div class="scenic-bg" id="scenic-bg" aria-hidden="true">
     <svg class="scenic-svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
       <defs>
@@ -782,41 +790,22 @@
           <stop offset="68%" stop-color="#a58c7e" />
           <stop offset="100%" stop-color="#e8cfa8" />
         </linearGradient>
-        <radialGradient id="sunGlow" cx="50%" cy="62%" r="42%">
-          <stop offset="0%" stop-color="#fff3d6" stop-opacity="0.75" />
-          <stop offset="45%" stop-color="#f2c88b" stop-opacity="0.28" />
-          <stop offset="100%" stop-color="#f2c88b" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#f5ecd7" stop-opacity="0" />
-          <stop offset="55%" stop-color="#f5ecd7" stop-opacity="0.32" />
-          <stop offset="100%" stop-color="#1d3849" stop-opacity="0.15" />
-        </linearGradient>
       </defs>
       <rect width="1440" height="900" fill="url(#skyGrad)" />
-      <rect width="1440" height="900" fill="url(#sunGlow)" />
-      <g fill="#f5ecd7" opacity="0.18">
-        <ellipse cx="260" cy="190" rx="220" ry="34" />
-        <ellipse cx="380" cy="175" rx="140" ry="26" />
-        <ellipse cx="1120" cy="230" rx="260" ry="38" />
-        <ellipse cx="960" cy="215" rx="150" ry="24" />
-      </g>
       <path d="M0 540 Q180 410 380 490 T820 440 T1240 480 L1440 430 L1440 900 L0 900 Z" fill="#4b647d" opacity="0.72" />
       <path d="M0 610 Q240 490 520 580 T1060 520 T1440 580 L1440 900 L0 900 Z" fill="#2e4a5e" opacity="0.86" />
-      <rect x="0" y="480" width="1440" height="240" fill="url(#mistGrad)" />
       <path d="M0 700 Q300 600 640 690 T1220 630 L1440 670 L1440 900 L0 900 Z" fill="#1b3544" />
       <path d="M0 780 Q380 710 760 790 T1440 740 L1440 900 L0 900 Z" fill="#102333" />
     </svg>
-    <div class="scenic-vignette"></div>
   </div>
 
-  <!-- Opening Double Doors (Click anywhere to open) -->
-  <div class="door-stage" id="door-stage" onclick="openInvitation()">
-    <div class="door door-left"></div>
-    <div class="door door-right"></div>
+  <!-- Opening Royal Velvet Curtains (Click anywhere to part) -->
+  <div class="curtain-stage" id="curtain-stage" onclick="openInvitation()">
+    <div class="curtain curtain-left"></div>
+    <div class="curtain curtain-right"></div>
   </div>
 
-  <!-- Centered Floating Feather Trigger -->
+  <!-- Centered Floating PNG Feather Trigger -->
   <div
     class="feather-wrapper"
     id="feather-trigger"
@@ -825,10 +814,10 @@
     aria-label="Tap to open wedding invitation"
     onclick="openInvitation()"
   >
-    <div class="feather-glow">
-      <img src="feather.png" alt="Tap to open invitation" class="feather-img" />
+    <div class="feather-glow" id="feather-glow">
+      <img id="feather-img" src="feather.png" alt="Tap to open invitation" class="feather-img" />
     </div>
-    <span class="prompt-text">Tap to Open</span>
+    <span class="prompt-text" id="cfg-feather-prompt">Tap to Open</span>
   </div>
 
   <!-- Scroll-Driven Unrolling Royal Scroll -->
@@ -893,7 +882,7 @@
             </a>
           </div>
 
-          <!-- Optional RSVP Section (Controlled via INVITE_SETTINGS.backend.ENABLE_RSVP) -->
+          <!-- Optional RSVP Section -->
           <section id="rsvp-section" class="rsvp-box">
             <div class="rsvp-prompt">Will You Be Joining Us?</div>
             <div class="rsvp-actions">
@@ -909,7 +898,7 @@
         </div>
       </article>
 
-      <!-- Bottom Rolled Parchment Cylinder (Animates & Slims as You Scroll) -->
+      <!-- Bottom Rolled Parchment Cylinder -->
       <div class="scroll-roller-wrap roller-bottom" aria-hidden="true">
         <div class="roller-finial roller-finial-left"></div>
         <div class="roller-cylinder">
@@ -919,15 +908,15 @@
         <div class="roller-finial roller-finial-right"></div>
       </div>
 
-      <!-- Subtle Unroll Prompt -->
+      <!-- Device-Aware Unroll Prompt (PC: Scroll down | Phone: Swipe up) -->
       <button
         type="button"
         class="scroll-hint"
         id="scroll-hint"
         onclick="window.scrollBy({ top: window.innerHeight * 0.75, behavior: 'smooth' })"
       >
-        <span>Scroll down to unroll</span>
-        <span aria-hidden="true">&#8595;</span>
+        <span id="scroll-hint-text">Scroll down to unroll</span>
+        <span id="scroll-hint-arrow" aria-hidden="true">&#8595;</span>
       </button>
     </div>
   </main>
@@ -947,11 +936,20 @@
         accentDarkBlue: "#13294b",
         accentGold: "#b89348",
         textDark: "#1e2430",
-        doorColor: "#13294b",
-        doorTrim: "#c5a059"
+        curtainColor: "#13294b",
+        curtainTrim: "#c5a059"
       },
 
-      // 2. INVITATION TEXT & DETAILS
+      // 2. FEATHER SETTINGS (PNG image, scaling, and glow ring)
+      feather: {
+        image: "feather.png",                   // Your transparent PNG filename
+        width: "clamp(110px, 28vw, 180px)",     // Adjust size here (e.g., "140px" or clamp)
+        glowCircleSize: "170px",                // Size of the circular gold frame behind feather
+        showGlowCircle: true,                   // Set to false to show just the feather
+        promptText: "Tap to Open"               // Text under the feather
+      },
+
+      // 3. INVITATION TEXT & DETAILS
       content: {
         bismillahArabic: "بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
         bismillahTranslation: "In the name of Allah, the Most Gracious and the Most Graceful",
@@ -969,25 +967,20 @@
         mapUrl: "https://maps.google.com/?q=White+Wings+Gampola"
       },
 
-      // 3. MEDIA & CUSTOM TEXTURES
+      // 4. MEDIA & CUSTOM TEXTURES
       media: {
-        // Optional scenic photo (e.g., "background.jpg"). Leave "" for built-in misty highlands.
-        backgroundImage: "background.jpg",
-        // Background song filename or URL
-        songUrl: "Tears.mp3",
-        // Optional parchment texture image (e.g., "parchment.jpg" or "parchment.webp").
-        // Leave "" to use the built-in procedural SVG paper-grain texture.
-        parchmentImage: "parchment.jpg",
-        // Controls how strongly the parchment image blends over parchmentBase (0.1 to 1.0)
-        parchmentImageOpacity: 0.55,
-        // Controls seamless tiling width on tall screens so the image never stretches
-        parchmentTileSize: "420px auto"
+        backgroundImage: "background.jpg",      // Fixed background photo (leave "" for built-in SVG)
+        songUrl: "Tears.mp3",                   // Background song filename or URL
+        parchmentImage: "parchment.jpg",        // Parchment texture image (leave "" for built-in grain)
+        parchmentImageOpacity: 0.55,            // Blend strength (0.1 to 1.0)
+        parchmentTileSize: "420px auto",        // Tile width so it never stretches on mobile
+        curtainImage: ""                        // Optional fabric texture photo; leave "" for low-data built-in velvet weave
       },
 
-      // 4. GOOGLE APPS SCRIPT BACKEND & OPTIONAL RSVP
+      // 5. GOOGLE APPS SCRIPT BACKEND & OPTIONAL RSVP
       backend: {
-        API_URL: "https://script.google.com/macros/s/AKfycbzTr-nS90A9hrEqud61j0m6L3G9nYLA8KgqeE85ErMTkiX8ggJ2ceWJ6TSmraqN3JGBaQ/exec",      // Paste your deployed Google Apps Script /exec URL here
-        ENABLE_RSVP: false // Set to true to show RSVP buttons for valid guests
+        API_URL: "https://script.google.com/macros/s/AKfycbzTr-nS90A9hrEqud61j0m6L3G9nYLA8KgqeE85ErMTkiX8ggJ2ceWJ6TSmraqN3JGBaQ/exec",
+        ENABLE_RSVP: false
       }
     };
 
@@ -996,7 +989,7 @@
        ========================================================================= */
     function applySettings() {
       const root = document.documentElement;
-      const { colors, content, media } = INVITE_SETTINGS;
+      const { colors, feather, content, media } = INVITE_SETTINGS;
 
       // Apply Theme Colors
       root.style.setProperty("--parchment-base", colors.parchmentBase);
@@ -1004,17 +997,32 @@
       root.style.setProperty("--accent-dark-blue", colors.accentDarkBlue);
       root.style.setProperty("--accent-gold", colors.accentGold);
       root.style.setProperty("--text-dark", colors.textDark);
-      root.style.setProperty("--door-color", colors.doorColor);
-      root.style.setProperty("--door-trim", colors.doorTrim);
+      root.style.setProperty("--curtain-color", colors.curtainColor);
+      root.style.setProperty("--curtain-trim", colors.curtainTrim);
 
-      // Apply Optional Custom Scenic Background
+      // Apply Feather Settings
+      root.style.setProperty("--feather-width", feather.width || "150px");
+      root.style.setProperty("--feather-glow-size", feather.glowCircleSize || "170px");
+      document.getElementById("feather-img").src = feather.image || "feather.png";
+      document.getElementById("cfg-feather-prompt").textContent = feather.promptText || "Tap to Open";
+      if (!feather.showGlowCircle) {
+        document.getElementById("feather-glow").classList.add("no-ring");
+      }
+
+      // Apply Fixed Scenic Background
       const scenicBg = document.getElementById("scenic-bg");
       if (media.backgroundImage && media.backgroundImage.trim() !== "") {
         root.style.setProperty("--custom-bg-image", `url("${media.backgroundImage.trim()}")`);
         scenicBg.classList.add("has-custom-bg");
       }
 
-      // Apply Optional Custom Parchment Texture Image (Scroll Body + Rolled Cylinders)
+      // Apply Optional Custom Curtain Fabric Image
+      if (media.curtainImage && media.curtainImage.trim() !== "") {
+        root.style.setProperty("--curtain-image", `url("${media.curtainImage.trim()}")`);
+        document.body.classList.add("has-curtain-img");
+      }
+
+      // Apply Optional Custom Parchment Texture Image
       if (media.parchmentImage && media.parchmentImage.trim() !== "") {
         root.style.setProperty("--parchment-image", `url("${media.parchmentImage.trim()}")`);
         root.style.setProperty("--parchment-img-opacity", String(media.parchmentImageOpacity ?? 0.55));
@@ -1027,6 +1035,13 @@
       if (media.songUrl && media.songUrl.trim() !== "") {
         audioEl.src = media.songUrl.trim();
       }
+
+      // Device-Aware Scroll Hint (Touch/Phone vs Desktop/PC)
+      const isTouchDevice = window.matchMedia("(pointer: coarse)").matches || ("ontouchstart" in window);
+      document.getElementById("scroll-hint-text").textContent = isTouchDevice
+        ? "Swipe up to unroll"
+        : "Scroll down to unroll";
+      document.getElementById("scroll-hint-arrow").innerHTML = isTouchDevice ? "&#8593;" : "&#8595;";
 
       // Populate Invitation Text
       document.getElementById("cfg-bismillah").textContent = content.bismillahArabic;
@@ -1046,7 +1061,7 @@
     }
 
     /* =========================================================================
-       OPENING DOORS & AUDIO HANDLING
+       OPENING CURTAINS & AUDIO HANDLING
        ========================================================================= */
     const audio = document.getElementById("bg-music");
     const audioBtn = document.getElementById("audio-toggle");
@@ -1091,9 +1106,7 @@
           audio.pause();
           audioBtn.textContent = "Play Music";
         }
-      } catch (err) {
-        // Safely ignore audio toggle errors
-      }
+      } catch (err) {}
     }
 
     /* =========================================================================
@@ -1112,23 +1125,18 @@
       const unrollDistance = Math.max(360, window.innerHeight * 0.95);
       const progress = Math.min(1, Math.max(0, window.scrollY / unrollDistance));
 
-      // 1. Unroll parchment height smoothly
       const currentHeight = Math.round(minHeight + (fullHeight - minHeight) * progress);
       parchment.style.maxHeight = currentHeight + "px";
 
-      // 2. Translate texture & ridges on bottom roller to simulate paper rolling off
       const rollOffsetPx = Math.round(progress * 260);
       root.style.setProperty("--roll-offset", `${rollOffsetPx}px`);
 
-      // 3. Slim down bottom roll diameter slightly as paper unrolls (38px -> 26px)
       const bottomRollHeight = (38 - progress * 12).toFixed(1);
       root.style.setProperty("--bottom-roll-height", `${bottomRollHeight}px`);
 
-      // 4. Rotate finial gold rings in sync with scroll progress
       const finialAngle = Math.round(progress * 540);
       root.style.setProperty("--finial-rotation", `${finialAngle}deg`);
 
-      // 5. Fade out the scroll hint once user starts scrolling
       if (progress > 0.14) {
         scrollHint.classList.add("hidden");
       } else {
